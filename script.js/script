@@ -1,0 +1,54 @@
+let daftar = [
+    { judul: "Laskar Pelangi", penulis: "Andrea Hirata" },
+    { judul: "Bumi", penulis: "Tere Liye" },
+    { judul: "Dilan 1990", penulis: "Pidi Baiq" },
+    { judul: "Filosofi Teras", penulis: "Henry Manampiring" }
+];
+
+function tampilkan(data) {
+    let tempat = document.getElementById("daftarBuku");
+    tempat.innerHTML = "";
+    if (data.length === 0) {
+        tempat.innerHTML = "<p>Buku tidak ditemukan.</p>";
+        return;
+    }
+    for (let i = 0; i < data.length; i++) {
+        tempat.innerHTML += `
+            <div class="kartu-buku">
+                <h3>${data[i].judul}</h3>
+                <p>Penulis: ${data[i].penulis}</p>
+            </div>
+        `;
+    }
+}
+
+function cariBuku() {
+    let kata = document.getElementById("inputCari").value.toLowerCase();
+    let hasil = [];
+    for (let i = 0; i < daftar.length; i++) {
+        if (daftar[i].judul.toLowerCase().includes(kata)) {
+            hasil.push(daftar[i]);
+        }
+    }
+    tampilkan(hasil);
+}
+
+function tampilSemua() {
+    document.getElementById("inputCari").value = "";
+    tampilkan(daftar);
+}
+
+function tambahBuku() {
+    let judul = document.getElementById("judulBaru").value;
+    let penulis = document.getElementById("penulisBaru").value;
+    if (judul === "" || penulis === "") {
+        alert("Judul dan penulis harus diisi!");
+        return;
+    }
+    daftar.push({ judul: judul, penulis: penulis });
+    tampilkan(daftar);
+    document.getElementById("judulBaru").value = "";
+    document.getElementById("penulisBaru").value = "";
+}
+
+tampilkan(daftar);
