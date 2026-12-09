@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Mini - Kelas 12</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Perpustakaan Mini</h1>
+        <p>Katalog buku sederhana buat tugas Informatika</p>
+    </header>
+    <main>
+        <div class="cari">
+            <input type="text" id="inputCari" placeholder="Cari judul buku...">
+            <button onclick="cariBuku()">Cari</button>
+            <button onclick="tampilSemua()">Semua</button>
+        </div>
+        <div id="daftarBuku"></div>
+        <h2>Tambah Buku Baru</h2>
+        <div class="form">
+            <input type="text" id="judulBaru" placeholder="Judul buku">
+            <input type="text" id="penulisBaru" placeholder="Penulis">
+            <button onclick
